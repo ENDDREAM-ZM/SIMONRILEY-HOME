@@ -1,0 +1,13 @@
+# parsetool.simonriley.xyz  →  Worker `simonriley-parsetool`（静态资源 + SPA 回退）
+# 部署：npx wrangler deploy -c deploy/simonriley-parsetool.toml
+name = "simonriley-parsetool"
+compatibility_date = "2026-12-30"
+workers_dev = false
+
+[assets]
+directory = "../parsetool.simonriley.xyz"
+not_found_handling = "single-page-application"
+
+[[routes]]
+pattern = "parsetool.simonriley.xyz"
+custom_domain = true

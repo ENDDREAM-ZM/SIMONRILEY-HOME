@@ -1,0 +1,16 @@
+# 主站 simonriley.xyz / www.simonriley.xyz  →  Worker `simonriley-home`（静态资源）
+# 部署：npx wrangler deploy -c deploy/simonriley-home.toml
+name = "simonriley-home"
+compatibility_date = "2026-12-30"
+workers_dev = false
+
+[assets]
+directory = "../simonriley.xyz"
+
+[[routes]]
+pattern = "simonriley.xyz"
+custom_domain = true
+
+[[routes]]
+pattern = "www.simonriley.xyz"
+custom_domain = true

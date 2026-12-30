@@ -1,0 +1,12 @@
+# exceedlms.simonriley.xyz  →  Worker `simonriley-exceedlms`（静态资源）
+# 部署：npx wrangler deploy -c deploy/simonriley-exceedlms.toml
+name = "simonriley-exceedlms"
+compatibility_date = "2026-12-30"
+workers_dev = false
+
+[assets]
+directory = "../exceedlms.simonriley.xyz"
+
+[[routes]]
+pattern = "exceedlms.simonriley.xyz"
+custom_domain = true
