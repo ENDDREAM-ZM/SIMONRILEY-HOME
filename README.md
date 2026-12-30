@@ -25,7 +25,7 @@ simonriley.xyz 全部站点文件的合集仓库（由原 `simonriley.xyz` 与 `
 
 - Worker 自定义域（DNS 自动生成 `AAAA 100::`，已代理）：`simonriley.xyz`、`www.simonriley.xyz`、`exceedlms.simonriley.xyz`、`parsetool.simonriley.xyz`
 - `parsetool-api` 仍是 Worker 路由，DNS：`parsetool-api` CNAME → `simonriley.xyz`（已代理）
-- 旧 Pages 项目（`simonriley` / `exceedlms` / `parsetool`）已解绑自定义域，只留 `*.pages.dev` 作备用
+- 旧 Pages 项目（`simonriley` / `exceedlms` / `parsetool`）已删除（旧 UI 一并清掉，只保留 Worker 这一套）
 - 邮箱：Cloudflare Email Routing 保持不变（MX / SPF / DKIM）
 
 ### WAF / 限速 / 区域设置
