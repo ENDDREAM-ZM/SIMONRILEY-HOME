@@ -7,68 +7,17 @@ const $ = s => document.querySelector(s)
 const $$ = s => [...document.querySelectorAll(s)]
 
 // ---------------------------------------------------------------------------
-// platforms
-
-const PLATFORMS = [
-  { key: 'youtube', name: 'YouTube', zh: 'YouTube 油管视频与字幕下载器', en: 'YouTube Video & Subtitle Downloader' },
-  { key: 'tiktok', name: 'TikTok', zh: 'TikTok/抖音无水印视频下载器', en: 'TikTok Downloader (No Watermark)' },
-  { key: 'twitter', name: 'X (Twitter)', zh: 'X（Twitter）视频下载器', en: 'X (Twitter) Video Downloader' },
-  { key: 'instagram', name: 'Instagram', zh: 'Instagram 下载器', en: 'Instagram Downloader' },
-  { key: 'facebook', name: 'Facebook', zh: 'Facebook 视频下载器', en: 'Facebook Video Downloader' },
-  { key: 'dailymotion', name: 'Dailymotion', zh: 'Dailymotion 视频下载器', en: 'Dailymotion Downloader' },
-  { key: 'reddit', name: 'Reddit', zh: 'Reddit 视频下载器', en: 'Reddit Video Downloader' },
-  { key: 'pinterest', name: 'Pinterest', zh: 'Pinterest 视频图片下载器', en: 'Pinterest Downloader' },
-  { key: 'threads', name: 'Threads', zh: 'Threads 视频下载器', en: 'Threads Video Downloader' },
-  { key: 'soundcloud', name: 'SoundCloud', zh: 'SoundCloud 音频下载器', en: 'SoundCloud Downloader' },
-  { key: 'vk', name: 'VK', zh: 'VK 视频音乐下载器', en: 'VK Video & Music Downloader' },
-  { key: 'okru', name: 'OK.ru', zh: 'OK.ru 视频下载器', en: 'OK.ru Video Downloader' },
-  { key: 'bilibili', name: 'Bilibili', zh: '哔哩哔哩视频下载器', en: 'Bilibili Video Downloader' },
-  { key: 'xiaohongshu', name: 'Xiaohongshu', zh: '小红书无水印下载器', en: 'Xiaohongshu Downloader' },
-  { key: 'suno', name: 'Suno', zh: 'Suno AI 音乐下载器', en: 'Suno AI Music Downloader' },
-  { key: 'sites', name: '', zh: '粘贴链接下载其它网站', en: 'Paste a Link for Other Sites' },
-]
-
-const PATTERNS = [
-  [/youtu\.be|youtube\.com|youtube-nocookie\.com/i, 'youtube'],
-  [/tiktok\.com|douyin\.com|iesdouyin\.com/i, 'tiktok'],
-  [/twitter\.com|x\.com|t\.co/i, 'twitter'],
-  [/instagram\.com|instagr\.am/i, 'instagram'],
-  [/facebook\.com|fb\.watch|fb\.com/i, 'facebook'],
-  [/dailymotion\.com|dai\.ly/i, 'dailymotion'],
-  [/reddit\.com|redd\.it/i, 'reddit'],
-  [/pinterest\.|pin\.it/i, 'pinterest'],
-  [/threads\.com|threads\.net/i, 'threads'],
-  [/soundcloud\.com/i, 'soundcloud'],
-  [/vk\.com|vk\.ru|vkontakte/i, 'vk'],
-  [/ok\.ru|odnoklassniki/i, 'okru'],
-  [/bilibili\.com|b23\.tv|bili2233/i, 'bilibili'],
-  [/xiaohongshu\.com|xhslink\.com/i, 'xiaohongshu'],
-  [/suno\.com|suno\.ai/i, 'suno'],
-]
-
-function detectPlatform(url) {
-  for (const [re, key] of PATTERNS) if (re.test(url)) return key
-  return 'sites'
-}
-
-function platformOf(key) { return PLATFORMS.find(p => p.key === key) || null }
-
-function currentPlatformKey() {
-  const seg = decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0] || '')
-  return platformOf(seg) ? seg : ''
-}
-
-// ---------------------------------------------------------------------------
 // i18n
 
 const I18N = {
   zh: {
     'nav.home': '首页',
-    'hero.title': '在线免费视频、字幕和图片下载器，支持10000+网站',
-    'hero.sub': '只需粘贴视频链接，即可获取高清视频、字幕和图片下载链接',
+    'meta.title': '视频解析工具 | Parsetool',
+    'hero.title': '视频解析工具',
+    'hero.sub': '只需粘贴链接，静候几秒即可获取高清视频和图片下载链接',
     'hero.placeholder': '在此处粘贴链接或分享文本',
     'hero.submit': '获取下载链接',
-    'hero.supported': '支持 YouTube、TikTok、X (Twitter)、Instagram、Facebook 等全球主流网站。',
+    'hero.supported': '支持抖音、Bilibili、YouTube、X (Twitter)等全球主流网站，覆盖10000+网站',
     'status.parsing': '正在解析…',
     'status.failed': '解析失败，请稍后再试。',
     'status.invalid': '请输入有效的链接或包含链接的分享文本。',
@@ -123,11 +72,12 @@ const I18N = {
   },
   en: {
     'nav.home': 'Home',
-    'hero.title': 'Free Online Video, Subtitle & Image Downloader for 10000+ Sites',
-    'hero.sub': 'Paste a video link to get HD video, subtitle and image download links',
+    'meta.title': 'Video Parser Tool | Parsetool',
+    'hero.title': 'Video Parser Tool',
+    'hero.sub': 'Paste a link and wait a few seconds to get HD video and image download links',
     'hero.placeholder': 'Paste a link or share text here',
     'hero.submit': 'Get Download Links',
-    'hero.supported': 'Supports YouTube, TikTok, X (Twitter), Instagram, Facebook and more.',
+    'hero.supported': 'Supports Douyin, Bilibili, YouTube, X (Twitter) and 10000+ sites',
     'status.parsing': 'Parsing…',
     'status.failed': 'Parse failed. Please try again later.',
     'status.invalid': 'Enter a valid link or share text that contains one.',
@@ -195,7 +145,7 @@ function applyLang() {
   for (const el of $$('[data-i18n]')) el.textContent = t(el.dataset.i18n)
   for (const el of $$('[data-i18n-ph]')) el.setAttribute('placeholder', t(el.dataset.i18nPh))
   $('#langBtn').textContent = lang === 'zh' ? 'EN' : '中文'
-  renderPage()
+  document.title = t('meta.title')
 }
 
 // ---------------------------------------------------------------------------
@@ -379,6 +329,7 @@ async function parse(url) {
     if (data && data.challenge) { openCaptcha(url, data.challenge); return }
     renderResult(data, url)
     setStatus('')
+    if (location.search || location.pathname !== '/') history.replaceState(null, '', '/')
   } catch (error) {
     setStatus(error?.message || t('status.failed'), 'error')
   } finally {
@@ -537,88 +488,6 @@ document.addEventListener('click', e => {
 })
 
 // ---------------------------------------------------------------------------
-// routing
-
-function platformTitle(key) {
-  const p = platformOf(key)
-  return p ? (lang === 'zh' ? p.zh : p.en) : ''
-}
-
-function renderPage() {
-  const key = currentPlatformKey()
-  const heroTitle = $('#heroTitle')
-  const heroSub = $('#heroSub')
-  if (key && key !== 'sites') {
-    const p = platformOf(key)
-    heroTitle.textContent = lang === 'zh' ? p.zh : p.en
-    heroSub.textContent = lang === 'zh'
-      ? `免费下载 ${p.name} 视频、动图和图片`
-      : `Download ${p.name} videos, GIFs and images free`
-    document.title = `${heroTitle.textContent} | Parsetool`
-  } else if (key === 'sites') {
-    heroTitle.textContent = lang === 'zh' ? '粘贴链接下载其它网站' : 'Paste a Link for Other Sites'
-    heroSub.textContent = lang === 'zh'
-      ? '支持主流平台以外的网站：粘贴分享链接（或含链接的分享文本）即可解析。'
-      : 'For supported platforms not listed in the menu. Paste a share link or share text that contains one.'
-    document.title = `${heroTitle.textContent} | Parsetool`
-  } else {
-    heroTitle.textContent = t('hero.title')
-    heroSub.textContent = t('hero.sub')
-    document.title = lang === 'zh'
-      ? '免费视频万能解析下载器 - 在线下载MP4视频、图片与字幕 | Parsetool'
-      : 'Free Online Video, Subtitle & Image Downloader | Parsetool'
-  }
-}
-
-function buildLinks() {
-  const chips = $('#platformChips')
-  const menu = $('#menuPlatforms')
-  const footer = $('#footerPlatforms')
-  chips.innerHTML = ''
-  menu.innerHTML = ''
-  footer.innerHTML = ''
-  for (const p of PLATFORMS) {
-    const name = p.key === 'sites'
-      ? (lang === 'zh' ? p.zh : p.en)
-      : (lang === 'zh' ? p.zh : `${p.name} Downloader`)
-    const label = p.key === 'sites' ? name : (lang === 'zh' ? p.zh : p.name)
-    const a = document.createElement('a')
-    a.href = '/' + p.key
-    a.dataset.link = ''
-    a.textContent = label
-    chips.append(a)
-
-    const m = document.createElement('a')
-    m.href = '/' + p.key
-    m.dataset.link = ''
-    m.textContent = name
-    menu.append(m)
-
-    const f = document.createElement('a')
-    f.href = '/' + p.key
-    f.dataset.link = ''
-    f.textContent = name
-    footer.append(f)
-  }
-}
-
-function navigate(path) {
-  history.pushState(null, '', path)
-  renderPage()
-  $('#mobileMenu').hidden = true
-  window.scrollTo({ top: 0, behavior: 'smooth' })
-}
-
-document.addEventListener('click', e => {
-  const link = e.target.closest('a[data-link]')
-  if (!link) return
-  e.preventDefault()
-  navigate(link.getAttribute('href'))
-})
-
-window.addEventListener('popstate', () => { renderPage() })
-
-// ---------------------------------------------------------------------------
 // events
 
 $('#parseForm').addEventListener('submit', e => {
@@ -629,11 +498,6 @@ $('#parseForm').addEventListener('submit', e => {
 function onSubmit() {
   const url = extractUrl($('#urlInput').value)
   if (!url) { setStatus(t('status.invalid'), 'error'); return }
-  const key = detectPlatform(url)
-  if (!currentPlatformKey()) {
-    history.replaceState(null, '', '/' + key)
-    renderPage()
-  }
   parse(url)
 }
 
@@ -654,22 +518,14 @@ $('#pasteBtn').addEventListener('click', async () => {
 $('#langBtn').addEventListener('click', () => {
   lang = lang === 'zh' ? 'en' : 'zh'
   try { localStorage.setItem('parsetool.lang', lang) } catch {}
-  buildLinks()
   applyLang()
-})
-
-$('#menuBtn').addEventListener('click', () => {
-  const menu = $('#mobileMenu')
-  const open = menu.hidden
-  menu.hidden = !open
-  $('#menuBtn').setAttribute('aria-expanded', String(open))
 })
 
 // ---------------------------------------------------------------------------
 // boot
 
 function boot() {
-  buildLinks()
+  if (location.pathname !== '/') history.replaceState(null, '', '/' + location.search)
   applyLang()
   const q = new URLSearchParams(location.search)
   const url = q.get('url')

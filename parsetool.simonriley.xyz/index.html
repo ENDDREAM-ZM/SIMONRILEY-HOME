@@ -3,36 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>免费视频万能解析下载器 - 在线下载MP4视频、图片与字幕 | Parsetool</title>
-<meta name="description" content="Parsetool 支持 YouTube、TikTok、Instagram、Facebook、X、Dailymotion、Reddit、小红书等热门平台，免费解析并下载视频、图片和字幕链接。">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a6df4'/%3E%3Cpath d='M9 22V10h7l3 4h4v8h-3v-5h-4l-3-4h-1v9z' fill='%23fff'/%3E%3C/svg%3E">
+<title>视频解析工具 | Parsetool</title>
+<meta name="description" content="Parsetool 视频解析工具：粘贴链接，静候几秒即可获取高清视频和图片下载链接，支持抖音、Bilibili、YouTube、X (Twitter) 等 10000+ 网站。">
+<meta name="theme-color" content="#2b4fae">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%278%27%20fill%3D%27%232a6df4%27%2F%3E%3Crect%20x%3D%275.5%27%20y%3D%279%27%20width%3D%2721%27%20height%3D%2714%27%20rx%3D%274.5%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272.4%27%2F%3E%3Cpath%20d%3D%27M13.8%2012.4v7.2l6-3.6z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E">
 <link rel="stylesheet" href="parsetool.css">
 </head>
 <body>
+<div class="bg" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"></div>
+
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="/" data-link>
+    <a class="brand" href="/">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M4 17V7h6l2.5 3H20v7h-2.6v-4.6h-5.1L9.8 9.4H6.6V17z" fill="currentColor"/><circle cx="16.8" cy="15.2" r="2.4" fill="currentColor"/></svg>
+        <svg viewBox="0 0 24 24"><rect x="2.6" y="5.4" width="18.8" height="13.2" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.8v6.4l5.6-3.2z" fill="currentColor"/></svg>
       </span>
       Parsetool
     </a>
-    <div class="header-actions">
-      <button id="langBtn" class="icon-btn" type="button" aria-label="切换语言">EN</button>
-      <button id="menuBtn" class="icon-btn" type="button" aria-label="菜单" aria-expanded="false">☰</button>
-    </div>
+    <button id="langBtn" class="icon-btn" type="button" aria-label="切换语言">EN</button>
   </div>
-  <nav id="mobileMenu" class="mobile-menu" hidden>
-    <a href="/" data-link data-i18n="nav.home">首页</a>
-    <div id="menuPlatforms"></div>
-  </nav>
 </header>
 
 <main>
   <section class="hero">
-    <h1 id="heroTitle" data-i18n="hero.title">在线免费视频、字幕和图片下载器，支持10000+网站</h1>
-    <p id="heroSub" data-i18n="hero.sub">只需粘贴视频链接，即可获取高清视频、字幕和图片下载链接</p>
+    <h1 id="heroTitle" data-i18n="hero.title">视频解析工具</h1>
+    <p id="heroSub" data-i18n="hero.sub">只需粘贴链接，静候几秒即可获取高清视频和图片下载链接</p>
 
     <form id="parseForm" data-parse-interaction autocomplete="off">
       <div class="input-wrapper">
@@ -44,8 +40,7 @@
       </div>
       <button id="parseBtn" class="primary-btn" type="submit" data-i18n="hero.submit">获取下载链接</button>
     </form>
-    <p class="supported" data-i18n="hero.supported">支持 YouTube、TikTok、X (Twitter)、Instagram、Facebook 等全球主流网站。</p>
-    <div id="platformChips" class="platform-chips"></div>
+    <p class="supported" data-i18n="hero.supported">支持抖音、Bilibili、YouTube、X (Twitter)等全球主流网站，覆盖10000+网站</p>
   </section>
 
   <section id="status" class="status" role="status" aria-live="polite" hidden></section>
@@ -58,7 +53,7 @@
     <div id="resultBody"></div>
   </section>
 
-  <section class="howto">
+  <section class="howto glass-block">
     <h2 data-i18n="howto.title">如何使用</h2>
     <div class="howto-steps">
       <div class="howto-step">
@@ -76,7 +71,7 @@
     </div>
   </section>
 
-  <section class="faq">
+  <section class="faq glass-block">
     <h2 data-i18n="faq.title">常见问题 »</h2>
     <details><summary data-i18n="faq.q1">如何使用 Parsetool 下载各平台视频？</summary><p data-i18n="faq.a1">把公开内容的分享链接（或含链接的分享文本）粘贴到上面的输入框，点击「获取下载链接」，等结果出来后挑一个格式或清晰度下载。</p></details>
     <details><summary data-i18n="faq.q2">为什么有时提示需要验证码？</summary><p data-i18n="faq.a2">短时间内解析次数较多时会触发安全验证，按提示输入图片里的验证码即可继续。</p></details>
@@ -84,22 +79,11 @@
     <details><summary data-i18n="faq.q4">这个网站是免费的吗？</summary><p data-i18n="faq.a4">是的，不需要注册登录，也不安装软件，打开浏览器就能用。</p></details>
     <details><summary data-i18n="faq.q5">点击下载后视频直接在浏览器里播放，没保存到本地？</summary><p data-i18n="faq.a5">在打开的页面里长按视频（或点右上角菜单）选择「保存视频」；电脑上可以右键「链接另存为」。</p></details>
   </section>
-</main>
 
-<footer>
-  <div class="footer-inner">
-    <div class="footer-col">
-      <h4 data-i18n="footer.info">网站信息</h4>
-      <p class="footer-note" data-i18n="footer.note">Parsetool 是一个免费的在线解析工具，所有链接都来自公开页面。</p>
-      <p class="footer-note" data-i18n="footer.note2">请只下载你有权保存或使用的内容，并遵守版权与平台规则。</p>
-    </div>
-    <div class="footer-col">
-      <h4 data-i18n="footer.tools">在线工具</h4>
-      <div id="footerPlatforms" class="footer-links"></div>
-    </div>
-  </div>
-  <p class="copyright">© 2026 Parsetool. <span data-i18n="footer.rights">保留所有权利。</span></p>
-</footer>
+  <footer class="site-footer">
+    <p class="copyright">© 2026 Parsetool. <span data-i18n="footer.rights">保留所有权利。</span></p>
+  </footer>
+</main>
 
 <dialog id="captchaDialog" class="captcha-dialog">
   <h3 data-i18n="captcha.title">安全验证</h3>
