@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>免费视频万能解析下载器 - 在线下载MP4视频、图片与字幕 | Parsetool</title>
+<meta name="description" content="Parsetool 支持 YouTube、TikTok、Instagram、Facebook、X、Dailymotion、Reddit、小红书等热门平台，免费解析并下载视频、图片和字幕链接。">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a6df4'/%3E%3Cpath d='M9 22V10h7l3 4h4v8h-3v-5h-4l-3-4h-1v9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="parsetool.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" data-link>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 17V7h6l2.5 3H20v7h-2.6v-4.6h-5.1L9.8 9.4H6.6V17z" fill="currentColor"/><circle cx="16.8" cy="15.2" r="2.4" fill="currentColor"/></svg>
+      </span>
+      Parsetool
+    </a>
+    <div class="header-actions">
+      <button id="langBtn" class="icon-btn" type="button" aria-label="切换语言">EN</button>
+      <button id="menuBtn" class="icon-btn" type="button" aria-label="菜单" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <nav id="mobileMenu" class="mobile-menu" hidden>
+    <a href="/" data-link data-i18n="nav.home">首页</a>
+    <div id="menuPlatforms"></div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1 id="heroTitle" data-i18n="hero.title">在线免费视频、字幕和图片下载器，支持10000+网站</h1>
+    <p id="heroSub" data-i18n="hero.sub">只需粘贴视频链接，即可获取高清视频、字幕和图片下载链接</p>
+
+    <form id="parseForm" data-parse-interaction autocomplete="off">
+      <div class="input-wrapper">
+        <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="urlInput" type="text" inputmode="url" spellcheck="false" dir="ltr" data-i18n-ph="hero.placeholder" placeholder="在此处粘贴链接或分享文本" aria-label="链接或分享文本">
+        <button id="pasteBtn" class="paste-btn" type="button" aria-label="从剪贴板粘贴" title="从剪贴板粘贴">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M9 12h6m-6 4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <button id="parseBtn" class="primary-btn" type="submit" data-i18n="hero.submit">获取下载链接</button>
+    </form>
+    <p class="supported" data-i18n="hero.supported">支持 YouTube、TikTok、X (Twitter)、Instagram、Facebook 等全球主流网站。</p>
+    <div id="platformChips" class="platform-chips"></div>
+  </section>
+
+  <section id="status" class="status" role="status" aria-live="polite" hidden></section>
+
+  <section id="result" class="result" hidden>
+    <div class="result-head">
+      <h2 data-i18n="result.title">下载链接已生成</h2>
+      <p data-i18n="result.sub">选择需要的文件、格式或清晰度，然后点击下载。</p>
+    </div>
+    <div id="resultBody"></div>
+  </section>
+
+  <section class="howto">
+    <h2 data-i18n="howto.title">如何使用</h2>
+    <div class="howto-steps">
+      <div class="howto-step">
+        <span class="step-icon" aria-hidden="true">🔗</span>
+        <div><b data-i18n="howto.step1Title">1. 复制链接</b><p data-i18n="howto.step1Desc">复制您想下载的内容链接或分享文本</p></div>
+      </div>
+      <div class="howto-step">
+        <span class="step-icon" aria-hidden="true">📋</span>
+        <div><b data-i18n="howto.step2Title">2. 粘贴链接</b><p data-i18n="howto.step2Desc">粘贴到输入框，点击「获取下载链接」</p></div>
+      </div>
+      <div class="howto-step">
+        <span class="step-icon" aria-hidden="true">⬇️</span>
+        <div><b data-i18n="howto.step3Title">3. 下载资源</b><p data-i18n="howto.step3Desc">选择需要的格式或清晰度，点击下载</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2 data-i18n="faq.title">常见问题 »</h2>
+    <details><summary data-i18n="faq.q1">如何使用 Parsetool 下载各平台视频？</summary><p data-i18n="faq.a1">把公开内容的分享链接（或含链接的分享文本）粘贴到上面的输入框，点击「获取下载链接」，等结果出来后挑一个格式或清晰度下载。</p></details>
+    <details><summary data-i18n="faq.q2">为什么有时提示需要验证码？</summary><p data-i18n="faq.a2">短时间内解析次数较多时会触发安全验证，按提示输入图片里的验证码即可继续。</p></details>
+    <details><summary data-i18n="faq.q3">下载下来的视频没有声音怎么办？</summary><p data-i18n="faq.a3">部分平台会把视频和音频分开。请选择「视频」（含声音）那一组；如果只有「视频（无声音）」，说明来源没有提供带声音的版本。</p></details>
+    <details><summary data-i18n="faq.q4">这个网站是免费的吗？</summary><p data-i18n="faq.a4">是的，不需要注册登录，也不安装软件，打开浏览器就能用。</p></details>
+    <details><summary data-i18n="faq.q5">点击下载后视频直接在浏览器里播放，没保存到本地？</summary><p data-i18n="faq.a5">在打开的页面里长按视频（或点右上角菜单）选择「保存视频」；电脑上可以右键「链接另存为」。</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4 data-i18n="footer.info">网站信息</h4>
+      <p class="footer-note" data-i18n="footer.note">Parsetool 是一个免费的在线解析工具，所有链接都来自公开页面。</p>
+      <p class="footer-note" data-i18n="footer.note2">请只下载你有权保存或使用的内容，并遵守版权与平台规则。</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.tools">在线工具</h4>
+      <div id="footerPlatforms" class="footer-links"></div>
+    </div>
+  </div>
+  <p class="copyright">© 2026 Parsetool. <span data-i18n="footer.rights">保留所有权利。</span></p>
+</footer>
+
+<dialog id="captchaDialog" class="captcha-dialog">
+  <h3 data-i18n="captcha.title">安全验证</h3>
+  <p id="captchaMsg" data-i18n="captcha.desc">请输入下方图片中的验证码（不区分大小写）</p>
+  <img id="captchaImg" alt="验证码" width="140" height="54">
+  <input id="captchaInput" type="text" autocomplete="off" spellcheck="false" maxlength="12" data-i18n-ph="captcha.placeholder" placeholder="输入验证码">
+  <div class="captcha-actions">
+    <button id="captchaCancel" type="button" class="ghost-btn" data-i18n="captcha.cancel">取消</button>
+    <button id="captchaOk" type="button" class="primary-btn" data-i18n="captcha.confirm">确认</button>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script type="module" src="parsetool.js"></script>
+</body>
+</html>

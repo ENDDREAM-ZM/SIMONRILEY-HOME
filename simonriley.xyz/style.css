@@ -1,0 +1,229 @@
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.16);
+  --glass-bg-hover: rgba(255, 255, 255, 0.24);
+  --glass-border: rgba(255, 255, 255, 0.42);
+  --ink: #ffffff;
+  --ink-dim: rgba(255, 255, 255, 0.78);
+  --shadow: 0 24px 60px rgba(6, 20, 70, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* 背景：enddream.cv 的两张图（桌面横图 / 手机竖图） */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: url("bg-desktop.webp") center / cover no-repeat;
+  transform: scale(1.03);
+}
+
+@media (max-aspect-ratio: 1 / 1), (max-width: 720px) {
+  .bg { background-image: url("bg-mobile.webp"); background-position: center 28%; }
+}
+
+/* 压暗上下边缘，让白字和玻璃卡片更清楚 */
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(110% 80% at 50% 0%, rgba(16, 34, 96, 0.46), rgba(16, 34, 96, 0) 62%),
+    radial-gradient(90% 55% at 50% 42%, rgba(14, 30, 92, 0.26), rgba(14, 30, 92, 0) 70%),
+    linear-gradient(180deg, rgba(14, 30, 88, 0.18) 0%, rgba(14, 30, 88, 0.12) 40%, rgba(10, 22, 70, 0.38) 100%);
+}
+
+.page {
+  width: min(920px, 100%);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: clamp(32px, 8vh, 84px) 22px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(28px, 5vh, 44px);
+}
+
+/* 标题区 */
+.hero {
+  text-align: center;
+  animation: rise 0.7s ease both;
+}
+
+.chip {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  letter-spacing: 0.22em;
+  color: var(--ink-dim);
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+}
+
+.hero h1 {
+  margin: 16px 0 8px;
+  font-size: clamp(34px, 8vw, 56px);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-shadow: 0 2px 26px rgba(8, 22, 80, 0.45);
+}
+
+.sub {
+  margin: 0;
+  font-size: clamp(13.5px, 3.2vw, 15.5px);
+  color: var(--ink-dim);
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 12px rgba(8, 22, 80, 0.5);
+}
+
+/* 卡片区 */
+.cards {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2.4vw, 22px);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 22px 22px 20px;
+  border-radius: 26px;
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.13));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.35s, border-color 0.35s, box-shadow 0.35s;
+  animation: rise 0.7s ease both;
+  animation-delay: 0.08s;
+}
+
+.card:nth-child(2) { animation-delay: 0.16s; }
+
+/* 高光扫过 */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: -60% -30%;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.32) 50%, transparent 58%);
+  transform: translateX(-70%);
+  transition: transform 0.9s ease;
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-6px);
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.14));
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 30px 70px rgba(6, 20, 70, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.card:hover::after { transform: translateX(70%); }
+
+.card:active { transform: translateY(-2px) scale(0.99); }
+
+.card:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.9); outline-offset: 4px; }
+
+.card-icon {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  color: #fff;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.16));
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 8px 20px rgba(8, 24, 80, 0.22);
+}
+
+.card-icon svg { width: 27px; height: 27px; }
+
+.icon-play { background: linear-gradient(145deg, rgba(122, 190, 255, 0.55), rgba(56, 82, 197, 0.42)); }
+.icon-gemini { background: linear-gradient(145deg, rgba(168, 152, 255, 0.55), rgba(69, 60, 170, 0.42)); }
+
+.card-body { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+
+.card-title {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 14px rgba(8, 22, 80, 0.45);
+}
+
+.card-desc {
+  font-size: 12.8px;
+  line-height: 1.45;
+  color: var(--ink-dim);
+  text-shadow: 0 1px 10px rgba(8, 22, 80, 0.45);
+}
+
+.card-go {
+  flex: none;
+  margin-left: auto;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  transition: transform 0.3s ease, background 0.3s;
+}
+
+.card-go svg { width: 17px; height: 17px; }
+
+.card:hover .card-go { transform: translateX(4px); background: rgba(255, 255, 255, 0.32); }
+
+.foot {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.62);
+  text-shadow: 0 1px 10px rgba(8, 22, 80, 0.5);
+  animation: rise 0.7s ease both;
+  animation-delay: 0.24s;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .cards { grid-template-columns: 1fr; }
+  .card { padding: 18px 18px 18px 16px; border-radius: 22px; }
+  .card-icon { width: 48px; height: 48px; border-radius: 15px; }
+  .card-icon svg { width: 24px; height: 24px; }
+  .card-title { font-size: 17.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
