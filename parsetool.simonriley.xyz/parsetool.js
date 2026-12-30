@@ -316,6 +316,16 @@ function safeUrl(u) {
   return typeof u === 'string' && /^https?:\/\//i.test(u) ? u : ''
 }
 
+// 下载/预览统一走 Worker 代理（国内直连外链会被墙，且解析链接绑定解析出口 IP）
+let srcRef = ''
+function dl(u) {
+  const s = safeUrl(u)
+  if (!s) return ''
+  let p = API_BASE + '/api/dl?url=' + encodeURIComponent(s)
+  if (srcRef) p += '&ref=' + encodeURIComponent(srcRef)
+  return p
+}
+
 // ---------------------------------------------------------------------------
 // requests
 
@@ -325,11 +335,27 @@ async function requestParse(url, captcha) {
   const body = { url, interaction: tracker.snapshot() }
   if (captcha) { body.captcha_token = captcha.token; body.captcha_code = captcha.code }
   const payload = await encryptRequest(body)
-  const res = await fetch(API_BASE + '/api/parse', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ url, payload, locale: lang === 'zh' ? 'zh-CN' : 'en-US' }),
-  })
+  const reqBody = JSON.stringify({ url, payload, locale: lang === 'zh' ? 'zh-CN' : 'en-US' })
+  // 网络抖动（尤其国内到 Cloudflare）时自动重试一次，并给慢解析留足时间
+  let res
+  for (let attempt = 0; ; attempt++) {
+    const ctrl = new AbortController()
+    const timer = setTimeout(() => ctrl.abort(), 90000)
+    try {
+      res = await fetch(API_BASE + '/api/parse', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: reqBody,
+        signal: ctrl.signal,
+      })
+      clearTimeout(timer)
+      break
+    } catch (err) {
+      clearTimeout(timer)
+      if (attempt >= 1) throw new Error(lang === 'zh' ? '网络异常，请重试。' : 'Network error, please retry.')
+      await new Promise(r => setTimeout(r, 800))
+    }
+  }
   const text = await res.text()
   if (!res.ok) {
     let message = text && text.length < 200 ? text : ''
@@ -407,7 +433,7 @@ function row(item, kind) {
   if (!url) return ''
   return `<div class="r-row">
     <div class="info"><div class="q">${esc(qLabel(item, kind))}</div><div class="s">${esc(fmtSize(item.size))}</div></div>
-    <a class="dl" href="${esc(url)}" target="_blank" rel="noopener noreferrer nofollow" download>${esc(t('result.download'))}</a>
+    <a class="dl" href="${esc(dl(url))}" target="_blank" rel="noopener noreferrer nofollow" download>${esc(t('result.download'))}</a>
   </div>`
 }
 
@@ -417,6 +443,7 @@ function section(title, color, inner) {
 }
 
 function renderResult(data, sourceUrl) {
+  try { srcRef = new URL(sourceUrl).origin } catch { srcRef = '' }
   const result = $('#result')
   const body = $('#resultBody')
   if (!data || typeof data !== 'object') {
@@ -442,7 +469,7 @@ function renderResult(data, sourceUrl) {
   if (title || cover || stats.length || desc) {
     parts.push(`<div class="r-card">
       <div class="r-meta">
-        ${coverUrl ? `<img class="r-cover" src="${esc(coverUrl)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : ''}
+        ${coverUrl ? `<img class="r-cover" src="${esc(dl(coverUrl))}" alt="" referrerpolicy="no-referrer" loading="lazy">` : ''}
         <div class="info">
           <p class="r-title">${titleHtml}</p>
           <div class="r-sub">
@@ -455,7 +482,7 @@ function renderResult(data, sourceUrl) {
       ${desc ? `<p class="r-desc">${esc(desc)}</p>` : ''}
       <div class="r-actions">
         ${desc ? `<button type="button" data-copy="${esc(desc)}">${esc(t('result.copyDescription'))}</button>` : ''}
-        ${coverUrl ? `<a href="${esc(coverUrl)}" target="_blank" rel="noopener noreferrer nofollow" download>${esc(t('result.downloadCover'))}</a>` : ''}
+        ${coverUrl ? `<a href="${esc(dl(coverUrl))}" target="_blank" rel="noopener noreferrer nofollow" download>${esc(t('result.downloadCover'))}</a>` : ''}
       </div>
     </div>`)
   }
@@ -464,7 +491,7 @@ function renderResult(data, sourceUrl) {
     const cells = images.slice(0, 200).map(it => {
       const u = safeUrl(it.url)
       if (!u) return ''
-      return `<div class="img-cell"><a href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow"><img src="${esc(u)}" loading="lazy" referrerpolicy="no-referrer" alt=""></a><a href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow" download>${esc(t('result.download'))}</a></div>`
+      return `<div class="img-cell"><a href="${esc(dl(u))}" target="_blank" rel="noopener noreferrer nofollow"><img src="${esc(dl(u))}" loading="lazy" referrerpolicy="no-referrer" alt=""></a><a href="${esc(dl(u))}" target="_blank" rel="noopener noreferrer nofollow" download>${esc(t('result.download'))}</a></div>`
     }).join('')
     parts.push(section(`${t('result.images')} (${images.length})`, '#7c5cff', `<div class="r-images">${cells}</div>`))
   }
@@ -486,7 +513,7 @@ function renderResult(data, sourceUrl) {
       const buttons = formats.map(f => {
         const u = safeUrl(f.url)
         if (!u) return ''
-        return `<a class="dl" href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow" download>${esc(String(f.ext || 'FILE').toUpperCase())}</a>`
+        return `<a class="dl" href="${esc(dl(u))}" target="_blank" rel="noopener noreferrer nofollow" download>${esc(String(f.ext || 'FILE').toUpperCase())}</a>`
       }).join('')
       rows.push(`<div class="r-row"><div class="info"><div class="q">${esc(name)}</div><div class="s">${esc(sub.lang || '')}</div></div><div class="flags">${buttons}</div></div>`)
     }

@@ -38,6 +38,13 @@ simonriley.xyz 全部站点文件的合集仓库（由原 `simonriley.xyz` 与 `
 - 免费托管规则入口已建、保持禁用（同 enddream.cv）
 - 区域设置对齐 enddream.cv：security_level essentially_off、browser_check off、min_tls_version 1.2、TLS 1.3 zrt、0-RTT on、强制 HTTPS、early_hints、email_obfuscation off、server_side_exclude off、security_header 同款
 
+## parsetool-api Worker 接口
+
+- `POST /api/parse`：加密解析代理（visitor cookie + 转发 api.snapwc.com），失败自动重试一次
+- `GET /api/dl?url=<外链>&ref=<来源页 origin>`：下载/图片代理，把解析返回的外链经 Cloudflare 边缘转发
+  （国内直连 googlevideo 等外链会被墙，且 YouTube 链接绑定解析出口 IP；支持 Range 断点续传）
+- `GET /api/health`
+
 ## 更新
 
 改完文件后在仓库根目录部署对应的 Worker 即可：
